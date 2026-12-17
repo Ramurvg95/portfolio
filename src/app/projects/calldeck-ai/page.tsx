@@ -32,6 +32,18 @@ export const metadata: Metadata = {
   description:
     'How Calldeck AI works: a voice agent for local businesses built with .NET 10, React, DynamoDB and AWS Lambda, with safety enforced in code, 1,852 tests and 17 architecture decision records.',
   alternates: { canonical: `/projects/${calldeck.slug}/` },
+  openGraph: {
+    type: 'article',
+    title: 'Calldeck AI case study · Ram Venkatesh',
+    description:
+      'An AI phone receptionist for local businesses: .NET 10, React, DynamoDB and AWS Lambda, with safety enforced in code and 1,852 tests.',
+    url: `/projects/${calldeck.slug}/`,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Calldeck AI case study · Ram Venkatesh',
+    description: 'An AI phone receptionist for local businesses, built on AWS with safety enforced in code.',
+  },
 }
 
 const toc = [
