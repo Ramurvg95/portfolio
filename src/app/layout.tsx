@@ -15,6 +15,13 @@ const instrument = Instrument_Serif({
   display: 'swap',
 })
 
+const homeImage = {
+  url: '/og/home.png',
+  width: 1200,
+  height: 630,
+  alt: 'Ram Venkatesh: Python Full Stack Developer and Agentic AI Engineer. Stripe, PayPal, Meta.',
+}
+
 const title = `${profile.name} · Python Full Stack & Agentic AI Engineer`
 const description =
   'Python full stack developer and agentic AI engineer with 5+ years at Stripe, PayPal and Meta. FastAPI, React, LangGraph, AWS and GCP. Featured: Calldeck AI, an AI phone receptionist on AWS.'
@@ -30,8 +37,8 @@ export const metadata: Metadata = {
     'AWS', 'GCP', 'Kubernetes', 'Terraform', profile.name,
   ],
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', title, description, siteName: profile.name, url: '/' },
-  twitter: { card: 'summary_large_image', title, description },
+  openGraph: { type: 'website', title, description, siteName: profile.name, url: '/', images: [homeImage] },
+  twitter: { card: 'summary_large_image', title, description, images: [homeImage.url] },
   robots: { index: true, follow: true },
 }
 

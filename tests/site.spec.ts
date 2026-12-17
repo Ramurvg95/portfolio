@@ -193,3 +193,16 @@ test('content skipped by a jump is still revealed', async ({ page }) => {
       .toEqual([])
   }
 })
+
+// Social previews: each page names a 1200x630 PNG that is served directly as image/png (no redirect).
+test('social preview images are real PNGs', async ({ page, request }) => {
+  for (const path of ['/', '/projects/calldeck-ai/']) {
+    await page.goto(path)
+    const og = await page.locator('meta[property="og:image"]').getAttribute('content')
+    expect(og, path).toMatch(/\.png$/)
+    const res = await request.get(new URL(og!).pathname, { maxRedirects: 0 })
+    expect(res.status(), og!).toBe(200)
+    expect(res.headers()['content-type']).toContain('image/png')
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200')
+  }
+})

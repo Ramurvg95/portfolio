@@ -27,6 +27,8 @@ import {
   testing,
 } from '@/data/calldeck'
 
+const caseImage = '/og/calldeck-ai.png'
+
 export const metadata: Metadata = {
   title: 'Calldeck AI case study',
   description:
@@ -38,11 +40,13 @@ export const metadata: Metadata = {
     description:
       'An AI phone receptionist for local businesses: .NET 10, React, DynamoDB and AWS Lambda, with safety enforced in code and 1,852 tests.',
     url: `/projects/${calldeck.slug}/`,
+    images: [{ url: caseImage, width: 1200, height: 630, alt: 'Calldeck AI case study: an AI phone receptionist for local businesses, on AWS.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Calldeck AI case study · Ram Venkatesh',
     description: 'An AI phone receptionist for local businesses, built on AWS with safety enforced in code.',
+    images: [caseImage],
   },
 }
 
